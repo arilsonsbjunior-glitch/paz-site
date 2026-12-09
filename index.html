@@ -46,31 +46,57 @@ h2{font-size:clamp(34px,4.6vw,52px)}p{margin:0}a{color:inherit}
 </header>
 
 <style>
-.hero{background:var(--deep);color:#fff;margin-top:-72px;padding-top:clamp(130px,14vw,170px);padding-bottom:0;overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 50%,rgba(139,92,246,.45),transparent 70%)}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:24px}
+.ph{position:relative;margin:-72px 0 0;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b1659}
+.ph picture,.ph img{position:absolute;inset:0;width:100%;height:100%}
+.ph img{object-fit:cover;object-position:50% 40%;filter:saturate(.9)}
+.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,22,89,.35) 0%,rgba(43,22,89,0) 28%,rgba(43,22,89,.3) 50%,rgba(29,15,64,.95) 100%),linear-gradient(90deg,rgba(43,22,89,.6),rgba(43,22,89,0) 55%);z-index:1}
+.ph::after{content:"";position:absolute;inset:0;background:#5b2fc9;mix-blend-mode:soft-light;opacity:.55;z-index:1}
+.phin{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,18px) clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.ph h1{font-size:clamp(46px,6vw,86px);line-height:1}.ph h1 em{color:#d6c8ff}
+.phside{display:grid;gap:16px;padding:22px;border-radius:20px;background:rgba(29,15,64,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.phside p{color:#e6defc;font-size:16.5px;max-width:38ch}
+.phside .btns{display:flex;flex-wrap:wrap;gap:10px}
+.phside small{color:#c4b7ea;font-size:14px}
+.sig{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;color:#e6defc}
+.sig b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:21px;color:#fff}
+.vtag{position:absolute;z-index:2;right:max(3vw,14px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+@media(max-width:820px){.phin{grid-template-columns:minmax(0,1fr)}.ph{min-height:94vh}.vtag{display:none}.ph img{object-position:60% 30%}}
+.showc{background:var(--deep);color:#fff;padding-top:clamp(40px,6vw,72px);padding-bottom:0;overflow:hidden;position:relative}
+.showc::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 50%,rgba(139,92,246,.45),transparent 70%)}
+.hgrid{position:relative;display:grid;justify-items:center;text-align:center;gap:18px}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:14px}
 .tag b{width:8px;height:8px;border-radius:50%;background:#b8f5cf}
-.hero h1{font-size:clamp(44px,7.4vw,92px);max-width:14ch}.hero h1 em{color:#d6c8ff}
-.hero .lead{color:#d8d0f3;text-align:center}
-.hcta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.hcta small{display:block;width:100%;color:#b9addf;font-size:14px}
-.shots{position:relative;width:min(1100px,100%);margin-top:28px}
+.showc h2{max-width:20ch}.showc .lead{color:#d8d0f3}
+.shots{position:relative;width:min(1100px,100%);margin-top:20px}
 .win{border-radius:14px 14px 0 0;overflow:hidden;background:#fff;box-shadow:0 -10px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-bottom:0}
 .win .bar{display:flex;gap:6px;padding:10px 14px;background:#f3effc}.win .bar i{width:10px;height:10px;border-radius:50%;background:#d9d0ef}
 .win img{display:block;width:100%;height:auto}
 .phone{position:absolute;right:-1%;bottom:4%;width:20%;min-width:120px;border-radius:28px;padding:7px;background:#120a26;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .phone img{display:block;width:100%;height:auto;border-radius:22px}
-@media(max-width:600px){.shots .phone{display:none}.hero h1{font-size:44px}}
+@media(max-width:600px){.shots .phone{display:none}}
 </style>
-<section class="band hero" id="topo">
+<section class="ph" id="topo">
+  <picture><source media="(max-width:820px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="Psicóloga sentada em uma poltrona clara, em um ambiente calmo" width="1288" height="1600" fetchpriority="high"></picture>
+  <span class="vtag">Gestão de consultório · feita só para psicoterapia</span>
+  <div class="phin">
+    <h1>Seu consultório, <em>sem complicação</em>.</h1>
+    <div class="phside">
+      <p>Agenda, pacientes, prontuário, sala online e pagamentos em um app simples. Menos tempo com planilha, mais tempo com quem você atende.</p>
+      <div class="btns"><a class="btn light" href="https://app.paznapsicologia.com.br">Começar 30 dias grátis</a><a class="btn ghost" href="#app" style="color:#fff">Ver o app</a></div>
+      <small>Depois, R$ 19,90 por mês. Sem fidelidade.</small>
+      <div class="sig"><div><b>Criado com quem atende</b>Nasceu da rotina real de uma psicóloga clínica</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band showc">
   <div class="wrap hgrid">
     <span class="tag"><b></b>Feito só para psicoterapia</span>
-    <h1>Seu consultório, <em>sem complicação</em>.</h1>
-    <p class="lead">Agenda, pacientes, prontuário, sala online e pagamentos em um app simples. Menos tempo com planilha, mais tempo com quem você atende.</p>
-    <div class="hcta"><a class="btn light" href="https://app.paznapsicologia.com.br">Começar meus 30 dias grátis</a><a class="btn ghost" href="#app" style="color:#fff">Ver o app por dentro</a><small>Depois, R$ 19,90 por mês. Sem fidelidade.</small></div>
+    <h2>Tudo do seu consultório em uma tela só</h2>
+    <p class="lead">Abra o app, veja quem você atende hoje e siga o dia.</p>
     <div class="shots">
-      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/agenda.webp" alt="Tela da agenda semanal do app, com sessões coloridas por situação de pagamento" width="1600" height="965"></div>
-      <div class="phone"><img src="img/m-meus.webp" alt="Tela do paciente no celular, com as próximas sessões e o botão Entrar na sala" width="640" height="1386"></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/agenda.webp" alt="Tela da agenda semanal do app, com sessões coloridas por situação de pagamento" width="1600" height="964" loading="lazy"></div>
+      <div class="phone"><img src="img/m-meus.webp" alt="Tela do paciente no celular, com as próximas sessões e o botão Entrar na sala" width="640" height="1385" loading="lazy"></div>
     </div>
   </div>
 </section>
